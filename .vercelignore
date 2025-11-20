@@ -1,0 +1,8 @@
+node_modules
+.git
+.env
+.env.local
+server
+shared
+*.log
+.DS_Store

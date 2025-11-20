@@ -1,0 +1,68 @@
+===============================================
+ARQUIVOS PARA DEPLOY NA VERCEL
+===============================================
+
+Crie estes 3 arquivos na RAIZ do seu projeto após baixar:
+
+===============================================
+1. vercel.json
+===============================================
+{
+  "buildCommand": "cd client && npm install && npm run build",
+  "outputDirectory": "client/dist",
+  "installCommand": "cd client && npm install",
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}
+
+===============================================
+2. .vercelignore
+===============================================
+node_modules
+.git
+.env
+.env.local
+server
+shared
+*.log
+.DS_Store
+
+===============================================
+3. INSTRUÇÕES DE DEPLOY
+===============================================
+
+MÉTODO 1 - Interface Web da Vercel (MAIS FÁCIL):
+1. Acesse https://vercel.com/new
+2. Faça upload da pasta completa do projeto
+3. Configure:
+   - Framework: Vite
+   - Build Command: cd client && npm install && npm run build
+   - Output Directory: client/dist
+   - Install Command: cd client && npm install
+4. Clique em Deploy
+
+MÉTODO 2 - Via CLI:
+npm i -g vercel
+cd uruboost-landing
+vercel login
+vercel --prod
+
+MÉTODO 3 - Via GitHub:
+1. Crie repo no GitHub
+2. git init
+3. git add .
+4. git commit -m "Initial commit"
+5. git push
+6. Conecte na Vercel
+
+===============================================
+IMPORTANTE:
+- Faça upload da pasta COMPLETA (uruboost-landing)
+- NÃO faça upload apenas da pasta "client"
+- Os arquivos vercel.json e .vercelignore devem estar na RAIZ
+===============================================
